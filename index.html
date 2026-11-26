@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <aside class="sidebar" id="sidebar">
+        <div class="logo">
+            <h2>Luxury <span>Admin</span></h2>
+        </div>
+        <nav>
+            <ul>
+                <li class="active">
+                    <a href="index.html">
+                        <i class="fa-solid fa-house"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="products.html">
+                        <i class="fa-solid fa-box"></i>
+                        <span>Products</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="orders.html">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        <span>Orders</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="customers.html">
+                        <i class="fa-solid fa-users"></i>
+                        <span>Customers</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="payments.html">
+                        <i class="fa-solid fa-credit-card"></i>
+                        <span>Payments</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="reviews.html">
+                        <i class="fa-solid fa-star"></i>
+                        <span>Reviews</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="analytics.html">
+                        <i class="fa-solid fa-chart-line"></i>
+                        <span>Analytics</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="settings.html">
+                        <i class="fa-solid fa-gear"></i>
+                        <span>Settings</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <div class="logout">
+            <a href="login.html">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>Logout</span>
+            </a>
+        </div>
+    </aside>
+
+    <main class="main-content" id="mainContent">
+        <header class="top-navbar">
+            <button class="menu-toggle" id="manuToggle">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" name="searchInput" id="searchInput" placeholder="Search...">
+            </div>
+            <div class="navbar-right">
+                <button class="theme-btn" id="themeToggle">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+                <button class="notification-btn" id="notificationBtn">
+                    <i class="fa-regular fa-bell"></i>
+                </button>
+                <button class="message-btn" id="messageBtn">
+                    <i class="fa-regular fa-envelope"></i>
+                </button>
+                <div class="admin-profile" id="adminProfile">
+                    <img src="images/avator.jpg" alt="Admin">
+                    <div>
+                        <h4 id="adminName">Admin</h4>
+                        <p id="adminRole"></p>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <section class="dashboard-content">
+            <div class="welcome">
+                <div>
+                    <h1 id="welcomeTitle"></h1>
+                    <p id="welcomeText"></p>
+                </div>
+
+                <button class="report-btn" id="DownloadReportBtn">
+                    <i class="fa-solid fa-download"></i>
+                    Download Report
+                </button>
+            </div>
+            <section class="statistics">
+                <div class="card">
+                    <div class="card-icon revenue">
+                        <i class="fa-solid fa-dollar-sign"></i>
+                    </div>
+                    <div class="card-info">
+                        <h4>Total Products</h4>
+                        <h2 id="totalRevenue"></h2>
+                        <span id="revenueGrowth"></span>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-icon orders">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                    </div>
+                    <div class="card-info">
+                        <h4>Total Orders</h4>
+                        <h2 id="totalOrders"></h2>
+                        <span id="ordersGrowth"></span>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-icon customers">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+                    <div class="card-info">
+                        <h4>Customers</h4>
+                        <h2 id="totalCustomers"></h2>
+                        <span id="customerGrowth"></span>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-icon products">
+                        <i class="fa-solid fa-box"></i>
+                    </div>
+                    <div class="card-info">
+                        <h4>Products</h4>
+                        <h2 id="totalProducts"></h2>
+                        <span id="productGrowth"></span>
+                    </div>
+                </div>
+            </section>
+            <section class="charts">
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3>Sales Overview</h3>
+                        <select>
+                            <option>This Year</option>
+                            <option>This Month</option>
+                            <option>This Week</option>
+                        </select>
+                    </div>
+                    <canvas id="salesChart"></canvas>
+                </div>
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3>Sales By Category</h3>
+                    </div>
+                    <canvas id="categoryChart"></canvas>
+                </div>
+            </section>
+            <section class="recent-orders">
+                <div class="section-header">
+                    <h2>Recent Orders</h2>
+                    <a href="orders.html">View All</a>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Customer</th>
+                            <th>Product</th>
+                            <th>Date</th>
+                            <th>Price</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ordersTable">
+
+                    </tbody>
+                </table>
+            </section>
+            <section class="best-products">
+                <div class="section-header">
+                    <h2>Best Selling Products</h2>
+                    <a href="products.html">View All</a>
+                </div>
+                <div id="bestProducts" class="product-list">
+                </div>
+            </section>
+            <section class="reviews">
+                <div class="section-header">
+                    <h2>Latest Reviews</h2>
+                    <a href="reviews.html">View All</a>
+                </div>
+                <div id="reviewsContainer" class="reviews-list"></div>
+            </section>
+            <section class="quick-actions">
+
+                <div class="section-header">
+
+                    <h2>Quick Actions</h2>
+
+                </div>
+
+                <div class="actions-grid">
+
+                    <a href="products.html" class="action-card">
+
+                        <i class="fa-solid fa-box"></i>
+
+                        <h3>Add Product</h3>
+
+                        <p>Create and manage products</p>
+
+                    </a>
+
+                    <a href="orders.html" class="action-card">
+
+                        <i class="fa-solid fa-cart-shopping"></i>
+
+                        <h3>Add Order</h3>
+
+                        <p>Manage customer orders</p>
+
+                    </a>
+
+                    <a href="customers.html" class="action-card">
+
+                        <i class="fa-solid fa-users"></i>
+
+                        <h3>Add Customer</h3>
+
+                        <p>View and manage customers</p>
+
+                    </a>
+
+                    <a href="analytics.html" class="action-card">
+
+                        <i class="fa-solid fa-chart-line"></i>
+
+                        <h3>View Reports</h3>
+
+                        <p>Business analytics dashboard</p>
+
+                    </a>
+
+                </div>
+
+            </section>
+        </section>
+
+        <footer class="dashboard-footer">
+            <div class="footer-left">
+                <p> © 2026 Luxury Admin Dashboard. All Rights Reserved.</p>
+            </div>
+            <div class="footer-right">
+                <span>Version</span>
+                <strong id="dashboardVersion">
+                    1.0.0
+                </strong>
+            </div>
+        </footer>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>
