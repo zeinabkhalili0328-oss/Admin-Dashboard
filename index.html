@@ -1,296 +1,203 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Dashboard</title>
-    <!-- Google Font -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ZK BIMEX | Admin Dashboard</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
         rel="stylesheet">
-
-    <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-
-    <!-- CSS -->
     <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
-
     <aside class="sidebar" id="sidebar">
-        <div class="logo">
-            <h2>Luxury <span>Admin</span></h2>
-        </div>
-        <nav>
-            <ul>
-                <li class="active">
-                    <a href="index.html">
-                        <i class="fa-solid fa-house"></i>
-                        <span>Dashboard</span>
-                    </a>
-                </li>
-                <li>
-                    <a href="products.html">
-                        <i class="fa-solid fa-box"></i>
-                        <span>Products</span>
-                    </a>
-                </li>
-                <li>
-                    <a href="orders.html">
-                        <i class="fa-solid fa-cart-shopping"></i>
-                        <span>Orders</span>
-                    </a>
-                </li>
-                <li>
-                    <a href="customers.html">
-                        <i class="fa-solid fa-users"></i>
-                        <span>Customers</span>
-                    </a>
-                </li>
-                <li>
-                    <a href="payments.html">
-                        <i class="fa-solid fa-credit-card"></i>
-                        <span>Payments</span>
-                    </a>
-                </li>
-                <li>
-                    <a href="reviews.html">
-                        <i class="fa-solid fa-star"></i>
-                        <span>Reviews</span>
-                    </a>
-                </li>
-                <li>
-                    <a href="analytics.html">
-                        <i class="fa-solid fa-chart-line"></i>
-                        <span>Analytics</span>
-                    </a>
-                </li>
-                <li>
-                    <a href="settings.html">
-                        <i class="fa-solid fa-gear"></i>
-                        <span>Settings</span>
-                    </a>
-                </li>
-            </ul>
+        <a class="brand" href="index.html"><span class="brand-mark">ZK</span><span><b>ZK
+                    BIMEX</b><small>ADMINISTRATION</small></span></a>
+        <p class="side-label">WORKSPACE</p>
+        <nav class="side-nav">
+            <a class="active" href="index.html"><i class="fa-solid fa-grid-2"></i>Overview</a>
+            <a href="products.html"><i class="fa-solid fa-box-open"></i>Products <small>24</small></a>
+            <a href="orders.html"><i class="fa-solid fa-bag-shopping"></i>Orders <small>8</small></a>
+            <a href="customers.html"><i class="fa-regular fa-user"></i>Customers</a>
+            <a href="payments.html"><i class="fa-regular fa-credit-card"></i>Payments</a>
+            <a href="reviews.html"><i class="fa-regular fa-star"></i>Reviews</a>
+            <a href="analytics.html"><i class="fa-solid fa-chart-line"></i>Analytics</a>
         </nav>
-
-        <div class="logout">
-            <a href="login.html">
-                <i class="fa-solid fa-right-from-bracket"></i>
-                <span>Logout</span>
-            </a>
+        <p class="side-label preferences">PREFERENCES</p>
+        <nav class="side-nav"><a href="settings.html"><i class="fa-solid fa-sliders"></i>Settings</a></nav>
+        <div class="sidebar-bottom">
+            <div class="help-card"><i class="fa-regular fa-circle-question"></i><b>Need assistance?</b>
+                <p>Visit the support center for help with your store.</p><a href="mailto:support@zkbimex.com">Contact
+                    support ↗</a>
+            </div>
+            <a class="logout" href="login.html"><i class="fa-solid fa-arrow-right-from-bracket"></i>Sign out</a>
+            <small class="copyright">© 2026 ZK BIMEX</small>
         </div>
     </aside>
-
+    <div class="overlay" id="sidebarOverlay"></div>
     <main class="main-content" id="mainContent">
-        <header class="top-navbar">
-            <button class="menu-toggle" id="manuToggle">
-                <i class="fa-solid fa-bars"></i>
-            </button>
-            <div class="search-box">
-                <i class="fa-solid fa-magnifying-glass"></i>
-                <input type="text" name="searchInput" id="searchInput" placeholder="Search...">
-            </div>
-            <div class="navbar-right">
-                <button class="theme-btn" id="themeToggle">
-                    <i class="fa-solid fa-moon"></i>
-                </button>
-                <button class="notification-btn" id="notificationBtn">
-                    <i class="fa-regular fa-bell"></i>
-                </button>
-                <button class="message-btn" id="messageBtn">
-                    <i class="fa-regular fa-envelope"></i>
-                </button>
-                <div class="admin-profile" id="adminProfile">
-                    <img src="images/avator.jpg" alt="Admin">
-                    <div>
-                        <h4 id="adminName">Admin</h4>
-                        <p id="adminRole"></p>
-                    </div>
+        <header class="topbar">
+            <div class="crumb"><button class="menu-toggle" id="manuToggle"><i
+                        class="fa-solid fa-bars"></i></button><span>Workspace</span><i
+                    class="fa-solid fa-chevron-right"></i><b>Overview</b></div>
+            <div class="top-actions">
+                <label class="search"><i class="fa-solid fa-magnifying-glass"></i><input id="searchInput" type="search"
+                        placeholder="Search orders..."><kbd>⌘ K</kbd></label>
+                <button class="icon-btn" id="themeToggle" aria-label="Toggle theme"><i
+                        class="fa-regular fa-moon"></i></button>
+                <button class="icon-btn has-dot" id="notificationBtn" aria-label="Notifications"><i
+                        class="fa-regular fa-bell"></i></button>
+                <button class="icon-btn" id="messageBtn" aria-label="Messages"><i
+                        class="fa-regular fa-envelope"></i></button>
+                <div class="profile" id="adminProfile"><img src="images/avator.jpg" alt="Admin"
+                        onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"><span
+                        class="avatar-fallback">AM</span>
+                    <div><b id="adminName">Alex Morgan</b><small id="adminRole">Store Administrator</small></div>
                 </div>
             </div>
         </header>
-
-        <section class="dashboard-content">
+        <section class="content">
             <div class="welcome">
                 <div>
-                    <h1 id="welcomeTitle"></h1>
-                    <p id="welcomeText"></p>
+                    <p class="eyebrow"><i></i> STORE OVERVIEW</p>
+                    <h1 id="welcomeTitle">Good morning, Alex <em>✦</em></h1>
+                    <p id="welcomeText">Here’s what’s happening with your store today.</p>
                 </div>
-
-                <button class="report-btn" id="DownloadReportBtn">
-                    <i class="fa-solid fa-download"></i>
-                    Download Report
-                </button>
+                <div class="welcome-tools"><span class="date-chip"><i class="fa-regular fa-calendar"></i><span
+                            id="currentDate">Monday, December 29, 2026</span></span><button class="report-btn"
+                        id="DownloadReportBtn"><i class="fa-solid fa-download"></i> Download report</button></div>
             </div>
             <section class="statistics">
-                <div class="card">
-                    <div class="card-icon revenue">
-                        <i class="fa-solid fa-dollar-sign"></i>
+                <article class="stat-card">
+                    <div class="stat-top"><span>Total revenue</span><i class="fa-solid fa-wallet icon-purple"></i></div>
+                    <h2 id="totalRevenue">$48,294</h2>
+                    <p><b class="up" id="revenueGrowth">↗ 12.8%</b><span> vs. last month</span></p>
+                    <div class="spark"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-top"><span>Total orders</span><i class="fa-solid fa-bag-shopping icon-lilac"></i>
                     </div>
-                    <div class="card-info">
-                        <h4>Total Products</h4>
-                        <h2 id="totalRevenue"></h2>
-                        <span id="revenueGrowth"></span>
-                    </div>
-                </div>
-                <div class="card">
-                    <div class="card-icon orders">
-                        <i class="fa-solid fa-cart-shopping"></i>
-                    </div>
-                    <div class="card-info">
-                        <h4>Total Orders</h4>
-                        <h2 id="totalOrders"></h2>
-                        <span id="ordersGrowth"></span>
-                    </div>
-                </div>
-                <div class="card">
-                    <div class="card-icon customers">
-                        <i class="fa-solid fa-users"></i>
-                    </div>
-                    <div class="card-info">
-                        <h4>Customers</h4>
-                        <h2 id="totalCustomers"></h2>
-                        <span id="customerGrowth"></span>
-                    </div>
-                </div>
-                <div class="card">
-                    <div class="card-icon products">
-                        <i class="fa-solid fa-box"></i>
-                    </div>
-                    <div class="card-info">
-                        <h4>Products</h4>
-                        <h2 id="totalProducts"></h2>
-                        <span id="productGrowth"></span>
-                    </div>
-                </div>
+                    <h2 id="totalOrders">1,284</h2>
+                    <p><b class="up" id="ordersGrowth">↗ 8.4%</b><span> vs. last month</span></p>
+                    <div class="spark lilac"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                </article>
+                <article class="stat-card">
+                    <div class="stat-top"><span>Customers</span><i class="fa-solid fa-users icon-rose"></i></div>
+                    <h2 id="totalCustomers">3,642</h2>
+                    <p><b class="up" id="customerGrowth">↗ 6.2%</b><span> vs. last month</span></p>
+                    <div class="spark rose"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                </article>
+                <article class="stat-card">
+                    <div class="stat-top"><span>Active products</span><i class="fa-solid fa-cube icon-gold"></i></div>
+                    <h2 id="totalProducts">248</h2>
+                    <p><b class="down" id="productGrowth">↘ 2.1%</b><span> vs. last month</span></p>
+                    <div class="spark gold"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                </article>
             </section>
             <section class="charts">
-                <div class="chart-card">
-                    <div class="chart-header">
-                        <h3>Sales Overview</h3>
-                        <select>
-                            <option>This Year</option>
-                            <option>This Month</option>
-                            <option>This Week</option>
+                <article class="panel">
+                    <div class="panel-heading">
+                        <div><small>PERFORMANCE</small>
+                            <h2>Sales overview</h2>
+                            <p>Track your store revenue over time.</p>
+                        </div><select id="salesPeriod">
+                            <option value="year">This year</option>
+                            <option value="month">This month</option>
+                            <option value="week">This week</option>
                         </select>
                     </div>
-                    <canvas id="salesChart"></canvas>
-                </div>
-                <div class="chart-card">
-                    <div class="chart-header">
-                        <h3>Sales By Category</h3>
+                    <div class="chart-summary"><b>$48,294.00</b><span class="up">↗ 12.8%</span><small>Total
+                            revenue</small></div>
+                    <div class="chart-wrap"><canvas id="salesChart"></canvas></div>
+                </article>
+                <article class="panel category-panel">
+                    <div class="panel-heading">
+                        <div><small>PRODUCT MIX</small>
+                            <h2>Sales by category</h2>
+                            <p>Revenue distribution by collection.</p>
+                        </div><button class="more-btn">•••</button>
                     </div>
-                    <canvas id="categoryChart"></canvas>
+                    <div class="donut-wrap"><canvas id="categoryChart"></canvas>
+                        <div class="donut-center"><b>100%</b><small>Sales mix</small></div>
+                    </div>
+                    <div class="legend">
+                        <p><i class="dot one"></i>Clothing <b>48%</b></p>
+                        <p><i class="dot two"></i>Bags & accessories <b>32%</b></p>
+                        <p><i class="dot three"></i>Shoes <b>20%</b></p>
+                    </div>
+                </article>
+            </section>
+            <section class="panel recent-orders">
+                <div class="section-head">
+                    <div><small>LATEST ACTIVITY</small>
+                        <h2>Recent orders</h2>
+                    </div><a href="orders.html">View all orders <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ORDER</th>
+                                <th>CUSTOMER</th>
+                                <th>PRODUCT</th>
+                                <th>DATE</th>
+                                <th>AMOUNT</th>
+                                <th>STATUS</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ordersTable"></tbody>
+                    </table>
                 </div>
             </section>
-            <section class="recent-orders">
-                <div class="section-header">
-                    <h2>Recent Orders</h2>
-                    <a href="orders.html">View All</a>
-                </div>
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Order ID</th>
-                            <th>Customer</th>
-                            <th>Product</th>
-                            <th>Date</th>
-                            <th>Price</th>
-                            <th>Status</th>
-                        </tr>
-                    </thead>
-                    <tbody id="ordersTable">
-
-                    </tbody>
-                </table>
-            </section>
-            <section class="best-products">
-                <div class="section-header">
-                    <h2>Best Selling Products</h2>
-                    <a href="products.html">View All</a>
-                </div>
-                <div id="bestProducts" class="product-list">
-                </div>
-            </section>
-            <section class="reviews">
-                <div class="section-header">
-                    <h2>Latest Reviews</h2>
-                    <a href="reviews.html">View All</a>
-                </div>
-                <div id="reviewsContainer" class="reviews-list"></div>
-            </section>
+            <div class="lower-grid">
+                <section class="panel">
+                    <div class="section-head">
+                        <div><small>TOP PERFORMERS</small>
+                            <h2>Best-selling products</h2>
+                        </div><a href="products.html">All products <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                    <div id="bestProducts" class="product-list"></div>
+                </section>
+                <section class="panel">
+                    <div class="section-head">
+                        <div><small>CUSTOMER VOICE</small>
+                            <h2>Latest reviews</h2>
+                        </div><a href="reviews.html">All reviews <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                    <div id="reviewsContainer" class="reviews-list"></div>
+                </section>
+            </div>
             <section class="quick-actions">
-
-                <div class="section-header">
-
-                    <h2>Quick Actions</h2>
-
+                <div class="section-head">
+                    <div><small>SHORTCUTS</small>
+                        <h2>Quick actions</h2>
+                    </div>
                 </div>
-
                 <div class="actions-grid">
-
-                    <a href="products.html" class="action-card">
-
-                        <i class="fa-solid fa-box"></i>
-
-                        <h3>Add Product</h3>
-
-                        <p>Create and manage products</p>
-
-                    </a>
-
-                    <a href="orders.html" class="action-card">
-
-                        <i class="fa-solid fa-cart-shopping"></i>
-
-                        <h3>Add Order</h3>
-
-                        <p>Manage customer orders</p>
-
-                    </a>
-
-                    <a href="customers.html" class="action-card">
-
-                        <i class="fa-solid fa-users"></i>
-
-                        <h3>Add Customer</h3>
-
-                        <p>View and manage customers</p>
-
-                    </a>
-
-                    <a href="analytics.html" class="action-card">
-
-                        <i class="fa-solid fa-chart-line"></i>
-
-                        <h3>View Reports</h3>
-
-                        <p>Business analytics dashboard</p>
-
-                    </a>
+                    <a class="action-card" href="products.html"><i class="fa-solid fa-plus"></i><span><b>Add a
+                                product</b><small>Create a new product listing</small></span><em>↗</em></a>
+                    <a class="action-card" href="orders.html"><i
+                            class="fa-solid fa-bag-shopping lilac-text"></i><span><b>Manage orders</b><small>Review and
+                                update orders</small></span><em>↗</em></a>
+                    <a class="action-card" href="customers.html"><i
+                            class="fa-solid fa-user-plus rose-text"></i><span><b>View customers</b><small>Explore your
+                                customer base</small></span><em>↗</em></a>
+                    <a class="action-card" href="analytics.html"><i
+                            class="fa-solid fa-chart-pie gold-text"></i><span><b>Open analytics</b><small>See detailed
+                                store insights</small></span><em>↗</em></a>
 
                 </div>
-
             </section>
         </section>
-
-        <footer class="dashboard-footer">
-            <div class="footer-left">
-                <p> © 2026 Luxury Admin Dashboard. All Rights Reserved.</p>
-            </div>
-            <div class="footer-right">
-                <span>Version</span>
-                <strong id="dashboardVersion">
-                    1.0.0
-                </strong>
-            </div>
-        </footer>
+        <footer class="footer"><span>© 2026 ZK BIMEX. Crafted for modern commerce.</span><span>Admin dashboard
+                <b>v1.0.0</b></span></footer>
     </main>
-
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="js/app.js"></script>
 </body>
